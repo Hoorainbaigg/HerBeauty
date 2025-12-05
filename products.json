@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "title": "Skincare Product 1",
+    "category": "Skincare",
+    "price": 524.5,
+    "old_price": null,
+    "rating": 3.8,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ESkincare%201%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium skincare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Skincare Product 1. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 2,
+    "title": "Makeup Product 2",
+    "category": "Makeup",
+    "price": 550.0,
+    "old_price": null,
+    "rating": 4.1,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EMakeup%202%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium makeup product designed to nourish and enhance.",
+    "full_description": "Detailed description for Makeup Product 2. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 3,
+    "title": "Haircare Product 3",
+    "category": "Haircare",
+    "price": 575.5,
+    "old_price": 585.5,
+    "rating": 4.4,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EHaircare%203%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium haircare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Haircare Product 3. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 4,
+    "title": "Fragrances Product 4",
+    "category": "Fragrances",
+    "price": 601.0,
+    "old_price": null,
+    "rating": 4.7,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EFragrances%204%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium fragrances product designed to nourish and enhance.",
+    "full_description": "Detailed description for Fragrances Product 4. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 5,
+    "title": "Tools Product 5",
+    "category": "Tools",
+    "price": 626.5,
+    "old_price": null,
+    "rating": 3.5,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ETools%205%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium tools product designed to nourish and enhance.",
+    "full_description": "Detailed description for Tools Product 5. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 6,
+    "title": "Skincare Product 6",
+    "category": "Skincare",
+    "price": 652.0,
+    "old_price": 662.0,
+    "rating": 3.8,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ESkincare%206%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium skincare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Skincare Product 6. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 7,
+    "title": "Makeup Product 7",
+    "category": "Makeup",
+    "price": 677.5,
+    "old_price": null,
+    "rating": 4.1,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EMakeup%207%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium makeup product designed to nourish and enhance.",
+    "full_description": "Detailed description for Makeup Product 7. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 8,
+    "title": "Haircare Product 8",
+    "category": "Haircare",
+    "price": 703.0,
+    "old_price": null,
+    "rating": 4.4,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EHaircare%208%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium haircare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Haircare Product 8. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 9,
+    "title": "Fragrances Product 9",
+    "category": "Fragrances",
+    "price": 728.5,
+    "old_price": 738.5,
+    "rating": 4.7,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EFragrances%209%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium fragrances product designed to nourish and enhance.",
+    "full_description": "Detailed description for Fragrances Product 9. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 10,
+    "title": "Tools Product 10",
+    "category": "Tools",
+    "price": 754.0,
+    "old_price": null,
+    "rating": 3.5,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ETools%2010%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium tools product designed to nourish and enhance.",
+    "full_description": "Detailed description for Tools Product 10. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 11,
+    "title": "Skincare Product 11",
+    "category": "Skincare",
+    "price": 779.5,
+    "old_price": null,
+    "rating": 3.8,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ESkincare%2011%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium skincare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Skincare Product 11. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 12,
+    "title": "Makeup Product 12",
+    "category": "Makeup",
+    "price": 805.0,
+    "old_price": 815.0,
+    "rating": 4.1,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EMakeup%2012%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium makeup product designed to nourish and enhance.",
+    "full_description": "Detailed description for Makeup Product 12. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 13,
+    "title": "Haircare Product 13",
+    "category": "Haircare",
+    "price": 830.5,
+    "old_price": null,
+    "rating": 4.4,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EHaircare%2013%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium haircare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Haircare Product 13. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 14,
+    "title": "Fragrances Product 14",
+    "category": "Fragrances",
+    "price": 856.0,
+    "old_price": null,
+    "rating": 4.7,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EFragrances%2014%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium fragrances product designed to nourish and enhance.",
+    "full_description": "Detailed description for Fragrances Product 14. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 15,
+    "title": "Tools Product 15",
+    "category": "Tools",
+    "price": 881.5,
+    "old_price": 891.5,
+    "rating": 3.5,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ETools%2015%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium tools product designed to nourish and enhance.",
+    "full_description": "Detailed description for Tools Product 15. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 16,
+    "title": "Skincare Product 16",
+    "category": "Skincare",
+    "price": 907.0,
+    "old_price": null,
+    "rating": 3.8,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ESkincare%2016%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium skincare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Skincare Product 16. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 17,
+    "title": "Makeup Product 17",
+    "category": "Makeup",
+    "price": 932.5,
+    "old_price": null,
+    "rating": 4.1,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EMakeup%2017%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium makeup product designed to nourish and enhance.",
+    "full_description": "Detailed description for Makeup Product 17. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 18,
+    "title": "Haircare Product 18",
+    "category": "Haircare",
+    "price": 958.0,
+    "old_price": 968.0,
+    "rating": 4.4,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EHaircare%2018%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium haircare product designed to nourish and enhance.",
+    "full_description": "Detailed description for Haircare Product 18. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 19,
+    "title": "Fragrances Product 19",
+    "category": "Fragrances",
+    "price": 983.5,
+    "old_price": null,
+    "rating": 4.7,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3EFragrances%2019%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium fragrances product designed to nourish and enhance.",
+    "full_description": "Detailed description for Fragrances Product 19. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  },
+  {
+    "id": 20,
+    "title": "Tools Product 20",
+    "category": "Tools",
+    "price": 1009.0,
+    "old_price": null,
+    "rating": 3.5,
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f8eaf6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20font-size%3D%2736%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20fill%3D%27%23333%27%3ETools%2020%3C/text%3E%3C/svg%3E"
+    ],
+    "short_description": "A premium tools product designed to nourish and enhance.",
+    "full_description": "Detailed description for Tools Product 20. Contains high-quality ingredients and is cruelty-free.",
+    "ingredients": "Water, Glycerin, Fragrance, Natural Extracts",
+    "how_to_use": "Use as directed. Patch test recommended."
+  }
+]

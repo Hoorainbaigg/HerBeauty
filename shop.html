@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop — HerBeauty</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="container">
+    <div style="display:flex;gap:20px;align-items:flex-start">
+      <aside style="width:260px">
+        <div class="card">
+          <h4>Filters</h4>
+          <div>
+            <label>Category</label>
+            <select id="filterCat" style="width:100%;padding:8px;border-radius:8px">
+              <option value="">All</option>
+            </select>
+          </div>
+          <div style="margin-top:8px">
+            <label>Sort</label>
+            <select id="sortBy" style="width:100%;padding:8px;border-radius:8px">
+              <option value="popular">Popularity</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+      <section style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2>All Products</h2>
+          <div class="small search-results-info" id="resultsInfo"></div>
+        </div>
+        <div id="productGrid" class="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <div id="quickModal" style="display:none" class="modal"><div class="box" id="quickBox"></div></div>
+
+  <script>
+  loadHTML('siteHeader','header.html');loadHTML('siteFooter','footer.html');
+  async function loadHTML(id,url){const res=await fetch(url);document.getElementById(id).innerHTML=await res.text()}
+  let all=[];
+  async function init(){
+    const res = await fetch('products.json'); all = await res.json();
+    const cats = [...new Set(all.map(p=>p.category))];
+    const sel = document.getElementById('filterCat');
+    cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+    applyFilters();
+    const params = new URLSearchParams(location.search);
+    if(params.get('cat')){document.getElementById('filterCat').value = params.get('cat'); applyFilters()}
+  }
+  function render(list){
+    const el = document.getElementById('productGrid');
+    el.innerHTML = list.map(p=>`
+      <div class="card">
+        <img src="${p.images[0]}" alt="${p.title}">
+        <div><strong>${p.title}</strong></div>
+        <div class="small">${p.short_description}</div>
+        <div class="price-row">
+          <div>₹${p.price}${p.old_price?'<del style="color:#999;margin-left:8px">₹'+p.old_price+'</del>':''}</div>
+          <div>
+            <button class="icon-btn" onclick="openQuick(${p.id})">Quick</button>
+            <button class="btn" onclick="addToCart(${p.id})">Add</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('resultsInfo').innerText = `${list.length} results`;
+  }
+  function applyFilters(){
+    const cat = document.getElementById('filterCat').value;
+    const sort = document.getElementById('sortBy').value;
+    let filtered = all.slice();
+    if(cat) filtered = filtered.filter(p=>p.category===cat);
+    if(sort==='price-asc') filtered.sort((a,b)=>a.price-b.price);
+    if(sort==='price-desc') filtered.sort((a,b)=>b.price-a.price);
+    render(filtered);
+  }
+  document.getElementById('filterCat')?.addEventListener('change',applyFilters);
+  document.getElementById('sortBy')?.addEventListener('change',applyFilters);
+  function openQuick(id){
+    const p = all.find(x=>x.id===id);
+    document.getElementById('quickBox').innerHTML = `
+      <div style="display:flex;gap:12px">
+        <img src="${p.images[0]}" style="width:140px;height:140px;object-fit:cover;border-radius:8px">
+        <div>
+          <h3>${p.title}</h3>
+          <div class="small">${p.short_description}</div>
+          <div style="margin-top:8px">₹${p.price}</div>
+          <div style="margin-top:10px">
+            <button class="btn" onclick="addToCart(${p.id});closeQuick()">Add to cart</button>
+            <button class="icon-btn" onclick="addToWishlist(${p.id})">♡ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;text-align:right"><button onclick="closeQuick()" class="icon-btn">Close</button></div>
+    `;
+    document.getElementById('quickModal').style.display='flex';
+  }
+  function closeQuick(){document.getElementById('quickModal').style.display='none'}
+  function getCart(){return JSON.parse(localStorage.getItem('hb_cart')||'[]')}
+  function getWL(){return JSON.parse(localStorage.getItem('hb_wl')||'[]')}
+  function addToCart(id){
+    const cart = getCart(); const idx = cart.findIndex(x=>x.id==id);
+    if(idx>-1) cart[idx].qty+=1; else cart.push({id:id,qty:1});
+    localStorage.setItem('hb_cart',JSON.stringify(cart)); updateCounts(); alert('Added');
+  }
+  function addToWishlist(id){
+    const wl = getWL(); if(wl.includes(id)) return alert('Already in wishlist');
+    wl.push(id); localStorage.setItem('hb_wl',JSON.stringify(wl)); updateCounts(); alert('Added to wishlist');
+  }
+  function updateCounts(){document.getElementById('cartcount').innerText = getCart().length; document.getElementById('wlcount').innerText=getWL().length}
+  window.addEventListener('load',init);
+  </script>
+</body>
+</html>

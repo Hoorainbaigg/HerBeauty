@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wishlist — HerBeauty</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="container">
+    <h2>Wishlist</h2>
+    <div id="wlGrid" class="grid"></div>
+  </main>
+  <div id="siteFooter"></div>
+
+<script>
+loadHTML('siteHeader','header.html');loadHTML('siteFooter','footer.html');
+async function loadHTML(id,url){const res=await fetch(url);document.getElementById(id).innerHTML=await res.text()}
+let prods=[];
+async function init(){ prods = await (await fetch('products.json')).json(); renderWL() }
+function getWL(){return JSON.parse(localStorage.getItem('hb_wl')||'[]')}
+function renderWL(){
+  const wl = getWL();
+  const out = wl.map(id=>{
+    const p = prods.find(x=>x.id==id);
+    return `<div class="card"><img src="${p.images[0]}"><div><strong>${p.title}</strong></div><div class="small">${p.short_description}</div><div style="margin-top:8px"><button class="btn" onclick="moveToCart(${p.id})">Move to cart</button> <button class="icon-btn" onclick="removeWL(${p.id})">Remove</button></div></div>`;
+  }).join('');
+  document.getElementById('wlGrid').innerHTML = out || '<div class="card">No items in wishlist.</div>';
+}
+function removeWL(id){ const wl = getWL().filter(x=>x!=id); localStorage.setItem('hb_wl',JSON.stringify(wl)); renderWL(); updateCounts() }
+function moveToCart(id){ const cart = JSON.parse(localStorage.getItem('hb_cart')||'[]'); const idx = cart.findIndex(x=>x.id==id); if(idx>-1) cart[idx].qty+=1; else cart.push({id:id,qty:1}); localStorage.setItem('hb_cart',JSON.stringify(cart)); removeWL(id); alert('Moved to cart') }
+function updateCounts(){ document.getElementById('cartcount').innerText = JSON.parse(localStorage.getItem('hb_cart')||'[]').length; document.getElementById('wlcount').innerText = JSON.parse(localStorage.getItem('hb_wl')||'[]').length }
+window.addEventListener('load',init);
+</script>
+</html>

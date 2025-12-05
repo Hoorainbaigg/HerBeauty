@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — HerBeauty</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="container">
+    <h2>Checkout</h2>
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:20px">
+      <form id="checkoutForm" class="card">
+        <h4>Billing Details</h4>
+        <input name="name" placeholder="Full name" class="search" required>
+        <input name="email" placeholder="Email" class="search" required>
+        <input name="phone" placeholder="Phone" class="search" required>
+        <h4 style="margin-top:12px">Shipping Address</h4>
+        <input name="address" placeholder="Address" class="search" required>
+        <input name="city" placeholder="City" class="search" required>
+        <div style="margin-top:8px">
+          <label>Delivery Method</label>
+          <select name="delivery" class="search"><option>Standard (3-5 days)</option><option>Express (1-2 days)</option></select>
+        </div>
+        <div style="margin-top:12px">
+          <label>Payment Method (Demo)</label>
+          <select name="payment" class="search"><option>Cash on Delivery</option><option>Fake Card</option></select>
+        </div>
+        <div style="margin-top:12px"><button class="btn" type="submit">Place Order</button></div>
+      </form>
+      <aside>
+        <div class="checkout-summary">
+          <h4>Order Summary</h4>
+          <div id="summary"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+
+<script>
+loadHTML('siteHeader','header.html');loadHTML('siteFooter','footer.html');
+async function loadHTML(id,url){const res=await fetch(url);document.getElementById(id).innerHTML=await res.text()}
+
+async function init(){
+  const res = await fetch('products.json'); const prods = await res.json();
+  const cart = JSON.parse(localStorage.getItem('hb_cart')||'[]');
+  const details = cart.map(i=>{
+    const p = prods.find(x=>x.id===i.id);
+    return `<div style="display:flex;justify-content:space-between"><div>${p.title} x${i.qty}</div><div>₹${(p.price*i.qty).toFixed(2)}</div></div>`;
+  }).join('');
+  const subtotal = cart.reduce((s,i)=> s + (prods.find(p=>p.id===i.id).price * i.qty),0);
+  document.getElementById('summary').innerHTML = details + `<hr><div style="text-align:right">Total: ₹${subtotal.toFixed(2)}</div>`;
+  document.getElementById('checkoutForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    alert('Order placed (demo). Thank you!');
+    localStorage.removeItem('hb_cart');
+    location.href='index.html';
+  });
+}
+window.addEventListener('load',init);
+</script>
+</html>

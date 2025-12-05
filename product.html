@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product — HerBeauty</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="container">
+    <div id="productArea"></div>
+  </main>
+  <div id="siteFooter"></div>
+
+<script>
+loadHTML('siteHeader','header.html');loadHTML('siteFooter','footer.html');
+async function loadHTML(id,url){const res=await fetch(url);document.getElementById(id).innerHTML=await res.text()}
+
+async function init(){
+  const res = await fetch('products.json'); const prods = await res.json();
+  const params = new URLSearchParams(location.search);
+  const id = Number(params.get('id')||1);
+  const p = prods.find(x=>x.id===id) || prods[0];
+  document.getElementById('productArea').innerHTML = `
+    <div class="product-hero">
+      <div>
+        <img id="mainImg" src="${p.images[0]}" style="width:100%;border-radius:12px;box-shadow:var(--shadow)">
+        <div class="thumb" style="margin-top:8px">
+          ${p.images.map((im,i)=>`<img src="${im}" onclick="document.getElementById('mainImg').src='${im}'" ${i===0?'class="active"':''}>`).join('')}
+        </div>
+      </div>
+      <div>
+        <h2>${p.title}</h2>
+        <div class="small">Rating: ${p.rating} ★</div>
+        <div style="margin-top:10px"><strong>₹${p.price}</strong> ${p.old_price?'<del style="color:#999;margin-left:8px">₹'+p.old_price+'</del>':''}</div>
+        <div style="margin-top:12px">
+          <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          <button class="icon-btn" onclick="addToWishlist(${p.id})">♡ Wishlist</button>
+        </div>
+
+        <section style="margin-top:16px">
+          <h4>Short Description</h4><p class="small">${p.short_description}</p>
+          <h4>Ingredients</h4><p class="small">${p.ingredients}</p>
+          <h4>How to use</h4><p class="small">${p.how_to_use}</p>
+        </section>
+      </div>
+    </div>
+
+    <section style="margin-top:20px">
+      <h3>You may also like</h3>
+      <div id="related" class="grid"></div>
+    </section>
+  `;
+  const related = prods.filter(x=>x.category===p.category && x.id!==p.id).slice(0,6);
+  document.getElementById('related').innerHTML = related.map(r=>`<div class="card"><img src="${r.images[0]}"><div><strong>${r.title}</strong></div><div class="price-row"><div>₹${r.price}</div><div><button class="btn" onclick="addToCart(${r.id})">Add</button></div></div></div>`).join('');
+}
+
+function getCart(){return JSON.parse(localStorage.getItem('hb_cart')||'[]')}
+function getWL(){return JSON.parse(localStorage.getItem('hb_wl')||'[]')}
+function addToCart(id){
+  const cart=getCart(); const idx = cart.findIndex(x=>x.id==id);
+  if(idx>-1) cart[idx].qty+=1; else cart.push({id:id,qty:1});
+  localStorage.setItem('hb_cart',JSON.stringify(cart)); updateCounts(); alert('Added to cart')
+}
+function addToWishlist(id){
+  const wl=getWL(); if(wl.includes(id)) return alert('Already in wishlist');
+  wl.push(id); localStorage.setItem('hb_wl',JSON.stringify(wl)); updateCounts(); alert('Added to wishlist')
+}
+function updateCounts(){document.getElementById('cartcount').innerText = JSON.parse(localStorage.getItem('hb_cart')||'[]').length; document.getElementById('wlcount').innerText = JSON.parse(localStorage.getItem('hb_wl')||'[]').length}
+window.addEventListener('load',init);
+</script>
+</body>
+</html>

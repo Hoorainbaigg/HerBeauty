@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HerBeauty — Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="container">
+    <section class="hero">
+      <div class="banner">
+        <h1>Glow with confidence ✨</h1>
+        <p>Discover clean, cruelty-free beauty essentials.</p>
+        <div style="margin-top:12px">
+          <a href="shop.html" class="btn">Shop Now</a>
+          <a href="shop.html?cat=Skincare" style="margin-left:8px" class="icon-btn">Skincare</a>
+        </div>
+      </div>
+      <div>
+        <div class="banner-sale badge">Seasonal Sale — up to 30% off</div>
+        <div style="margin-top:12px">
+          <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22220%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff0f8%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23333%22%3ESpecial%20Offer%3C/text%3E%3C/svg%3E" style="width:100%;border-radius:10px;box-shadow:var(--shadow)">
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" aria-label="Categories">
+      <div class="cat"><strong>Skincare</strong><p class="small">Cleansers, serums & moisturizers</p></div>
+      <div class="cat"><strong>Makeup</strong><p class="small">Foundations, lipsticks & more</p></div>
+      <div class="cat"><strong>Haircare</strong><p class="small">Shampoos, treatments</p></div>
+    </section>
+
+    <section>
+      <h3>Featured Products</h3>
+      <div id="featured" class="grid"></div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Best Sellers</h3>
+      <div id="bestsellers" class="grid"></div>
+    </section>
+
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script>
+  async function loadHTML(id, url){
+    const res = await fetch(url);
+    const txt = await res.text();
+    document.getElementById(id).innerHTML = txt;
+  }
+  loadHTML('siteHeader','header.html');
+  loadHTML('siteFooter','footer.html');
+
+  async function loadProducts(){
+    const res = await fetch('products.json');
+    const prods = await res.json();
+    const featured = prods.slice(0,8);
+    const bests = prods.filter((p,i)=> i%4==0).slice(0,8);
+    const render = (el, list)=>{
+      document.getElementById(el).innerHTML = list.map(p=>`
+        <div class="card">
+          <img src="${p.images[0]}" alt="${p.title}">
+          <div><strong>${p.title}</strong></div>
+          <div class="meta small">
+            <div>₹${p.price}</div>
+            <div><button class="btn" onclick="addToCart(${p.id})">Add</button></div>
+          </div>
+        </div>
+      `).join('');
+    };
+    render('featured',featured);
+    render('bestsellers',bests);
+  }
+  loadProducts();
+
+  function getCart(){return JSON.parse(localStorage.getItem('hb_cart')||'[]')}
+  function getWL(){return JSON.parse(localStorage.getItem('hb_wl')||'[]')}
+  function updateCounts(){
+    document.getElementById('cartcount').innerText = getCart().length;
+    document.getElementById('wlcount').innerText = getWL().length;
+  }
+  window.addEventListener('load',updateCounts);
+  window.addEventListener('storage',updateCounts);
+
+  function addToCart(id){
+    const cart = getCart();
+    const idx = cart.findIndex(x=>x.id==id);
+    if(idx>-1){cart[idx].qty += 1}else{cart.push({id:id,qty:1})}
+    localStorage.setItem('hb_cart',JSON.stringify(cart));
+    updateCounts();
+    alert('Added to cart');
+  }
+  </script>
+</body>
+</html>
